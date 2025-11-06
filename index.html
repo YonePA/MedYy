@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#ff6f91">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Quiz MedY</title>
+<link rel="manifest" href="manifest.json">
+<style>
+body { font-family: 'Poppins', sans-serif; background: linear-gradient(180deg, #86e3ce, #d0e6a5, #ffdd94, #fa897b, #ccabd8); background-size: cover; color: #333; text-align: center; margin: 0; padding: 0; overflow-x: hidden; }
+header { background-color: rgba(255,255,255,0.9); padding: 20px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); border-radius: 0 0 20px 20px; }
+header h1 { font-size: 2em; margin: 0; color: #333; }
+#inicio { margin-top: 40px; }
+.opcao { margin: 12px 0; background-color: rgba(255,255,255,0.8); padding: 10px; border-radius: 10px; display: inline-block; width: 90%; max-width: 280px; box-shadow: 0 3px 6px rgba(0,0,0,0.2); }
+button { background-color: #ff6f91; color: #fff; border: none; padding: 12px 25px; border-radius: 25px; cursor: pointer; font-size: 1em; margin: 10px; transition: 0.3s; width: 90%; max-width: 250px; }
+button:hover { background-color: #ff9671; }
+#quiz, #resultado { display: none; margin: 30px auto; max-width: 600px; background-color: rgba(255,255,255,0.9); padding: 20px; border-radius: 15px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); }
+label { display: block; margin: 10px 0; }
+#somToggle { margin-top: 20px; background-color: #845ec2; }
+#somToggle:hover { background-color: #b39cd0; }
+footer { text-align:center; padding:15px; background:rgba(255,255,255,0.5); color:#333; position:fixed; width:100%; bottom:0; }
+</style>
+</head>
+<body>
+
+<header>
+<h1>🎯 Quiz MedY</h1>
+<p>Desafie seus conhecimentos sobre o corpo humano!</p>
+</header>
+
+<section id="inicio">
+<h2>Escolha o assunto:</h2>
+<div class="opcao"><label><input type="radio" name="tema" value="nervoso"> Sistema Nervoso</label></div>
+<div class="opcao"><label><input type="radio" name="tema" value="ists"> Infecções Sexualmente Transmissíveis</label></div>
+<div class="opcao"><label><input type="radio" name="tema" value="gasometria"> Gasometria Arterial</label></div>
+
+<h3>Quantidade de perguntas:</h3>
+<label><input type="radio" name="quantidade" value="10"> 10 perguntas</label>
+<label><input type="radio" name="quantidade" value="20"> 20 perguntas</label>
+<label><input type="radio" name="quantidade" value="50"> 50 perguntas</label>
+
+<h3>Tempo por pergunta:</h3>
+<label><input type="radio" name="tempo" value="0"> Sem cronômetro</label>
+<label><input type="radio" name="tempo" value="10"> 10 segundos</label>
+<label><input type="radio" name="tempo" value="20"> 20 segundos</label>
+
+<br>
+<button id="somToggle">🔊 Som Ligado</button><br>
+<button id="iniciar">🎮 Iniciar Quiz</button>
+</section>
+
+<section id="quiz">
+<h2 id="pergunta"></h2>
+<div id="opcoes"></div>
+<p id="contador"></p>
+</section>
+
+<section id="resultado">
+<h2>Resultado Final</h2>
+<p id="pontuacao"></p>
+<h3>Quer ser desafiado novamente?</h3>
+<button onclick="reiniciar()">🔁 Jogar Novamente</button>
+</section>
+
+<audio id="somAcerto" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3ad3a9e14a.mp3?filename=correct-2-46134.mp3"></audio>
+<audio id="somErro" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9278b3c2b2.mp3?filename=wrong-47985.mp3"></audio>
+
+<footer>By Yone Aguiar</footer>
+
+<script src="quiz.js"></script>
+<script>
+// Service Worker para PWA
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js')
+  .then(() => console.log('Service Worker registrado'))
+  .catch(err => console.log('Erro SW:', err));
+}
+</script>
+</body>
+</html>
